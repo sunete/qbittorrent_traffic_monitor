@@ -1,0 +1,20 @@
+[Unit]
+Description=Network Traffic Monitor and qBittorrent Speed Controller
+After=network.target qbittorrent.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/traffic_monitor
+ExecStart=/usr/bin/python3 /opt/traffic_monitor/traffic_monitor.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/traffic_monitor.log
+StandardError=append:/var/log/traffic_monitor_error.log
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
